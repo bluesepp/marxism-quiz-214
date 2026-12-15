@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>马原选择题刷题系统（导论 ~ 第七章 · 共214题）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand span.badge {
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .panel-title {
+      background: #f8fafc;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-list {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .menu-btn.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .menu-btn .count {
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.12);
+      color: inherit;
+    }
+
+    .menu-btn.active .count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .mode-switch {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: all 0.15s;
+    }
+
+    .mode-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .reset-btn {
+      margin: 8px;
+      padding: 9px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: var(--danger);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .reset-btn:hover {
+      background: #fee2e2;
+    }
+
+    /* Main Quiz Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 480px;
+    }
+
+    .quiz-topbar {
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-info {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-tag {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .star-btn {
+      border: 1px solid #fde68a;
+      background: var(--warning-bg);
+      color: #92400e;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .star-btn.starred {
+      background: #f59e0b;
+      color: #fff;
+      border-color: #d97706;
+    }
+
+    .question-body {
+      padding: 24px 26px;
+      flex: 1;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .type-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .type-single {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .type-multi {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .chapter-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stem {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      user-select: none;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-item.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      background: #fff;
+      color: #334155;
+    }
+
+    .option-item.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .option-item.correct .option-key {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .option-item.wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .option-text {
+      font-size: 1.02rem;
+      padding-top: 2px;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin: 0 26px 18px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .feedback-neutral {
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px dashed #cbd5e1;
+      font-weight: 500;
+    }
+
+    .feedback-correct {
+      background: var(--success-bg);
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-wrong {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .feedback-memo {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    /* Bottom Controls */
+    .quiz-footer {
+      padding: 14px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-danger-soft {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-danger-soft:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    /* Question Grid Navigator */
+    .grid-panel {
+      padding: 14px 18px;
+    }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .grid-cell {
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #475569;
+      transition: 0.1s;
+    }
+
+    .grid-cell:hover {
+      border-color: var(--primary);
+    }
+
+    .grid-cell.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .grid-cell.cell-correct {
+      background: var(--success-bg);
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    .grid-cell.cell-wrong {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    .shortcut-tip {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>📚 马原选择题刷题系统</span>
+      <span class="badge">导论 ~ 第七章 · 214题全册完整版</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">已刷：<strong id="statDone">0</strong> / 214</div>
+      <div class="stat-pill">正确率：<strong id="statAcc">0.0%</strong></div>
+      <div class="stat-pill">错题：<strong id="statWrong">0</strong></div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-title">刷题范围</div>
+        <div class="menu-list" id="scopeMenu"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">做题模式</div>
+        <div class="mode-switch">
+          <div class="mode-option selected" id="modePractice" onclick="setMode('practice')">
+            ✍️ 刷题模式（提交后判分）
+          </div>
+          <div class="mode-option" id="modeMemorize" onclick="setMode('memorize')">
+            👀 背题模式（直接显示答案）
+          </div>
+        </div>
+        <button class="reset-btn" onclick="resetRecords()">🔄 清空本地做题与错题记录</button>
+      </div>
+    </aside>
+
+    <!-- Right Quiz Area -->
+    <main class="main-area">
+      <div class="quiz-card">
+        <div class="quiz-topbar">
+          <div class="session-info" id="sessionTitle">全部题目顺序练习</div>
+          <div class="topbar-actions">
+            <span class="progress-tag" id="progressTag">第 1 / 214 题</span>
+            <button class="star-btn" id="starBtn" onclick="toggleStar()">☆ 收藏本题</button>
+          </div>
+        </div>
+
+        <div class="question-body">
+          <div class="q-meta">
+            <span class="type-badge type-single" id="typeBadge">单项选择题</span>
+            <span class="chapter-tag" id="chapterTag">导论</span>
+          </div>
+          <div class="stem" id="stemText">加载中...</div>
+          <div class="options-list" id="optionsList"></div>
+        </div>
+
+        <div class="feedback-box feedback-neutral" id="feedbackBox">
+          <span id="feedbackText">请选择选项后点击“提交答案”</span>
+          <button class="btn btn-danger-soft" id="removeWrongBtn" style="display:none; padding: 5px 12px; font-size: 0.84rem;" onclick="removeFromWrong()">🗑 移出错题本</button>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">⬅ 上一题</button>
+          <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">✔ 提交答案</button>
+          <button class="btn btn-success" id="nextBtn" onclick="nextQuestion()">下一题 ➡</button>
+        </div>
+      </div>
+
+      <!-- Question Number Navigator -->
+      <div class="panel grid-panel">
+        <div class="grid-header">
+          <span><strong>答题卡导航</strong>（点击题号快速跳转）</span>
+          <div class="legend">
+            <span><i class="dot" style="background:#dcfce7;border:1px solid #86efac;"></i>正确</span>
+            <span><i class="dot" style="background:#fee2e2;border:1px solid #fca5a5;"></i>错误</span>
+            <span><i class="dot" style="background:#fff;border:1px solid #cbd5e1;"></i>未判分</span>
+          </div>
+        </div>
+        <div class="q-grid" id="questionGrid"></div>
+      </div>
+
+      <div class="shortcut-tip">
+        ⌨️ 快捷键提示：按数字键 <strong>1 ~ 5</strong> 选择/取消选项，按 <strong>Enter</strong> 提交答案，按 <strong>← / →</strong> 切换上一题/下一题（支持手机与电脑浏览器离线打开）
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CHAPTERS = [{"id": "ch_0", "title": "导论", "questions": [{"num": 1, "type": "single", "stem": "马克思主义产生的直接理论来源不包括（　）", "options": [{"key": "A", "text": "德国古典哲学"}, {"key": "B", "text": "英国古典政治经济学"}, {"key": "C", "text": "法国空想社会主义"}, {"key": "D", "text": "英国经验主义哲学"}], "answer": "D", "id": "q_1", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 2, "type": "single", "stem": "马克思主义是关于（　）的学说", "options": [{"key": "A", "text": "无产阶级和人类解放"}, {"key": "B", "text": "资产阶级利益"}, {"key": "C", "text": "抽象人性论"}, {"key": "D", "text": "纯粹思辨哲学"}], "answer": "A", "id": "q_2", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 3, "type": "single", "stem": "马克思主义公开问世的标志是（　）", "options": [{"key": "A", "text": "1848年《共产党宣言》发表"}, {"key": "B", "text": "1867年《资本论》第一卷出版"}, {"key": "C", "text": "1871年巴黎公社成立"}, {"key": "D", "text": "1917年十月革命胜利"}], "answer": "A", "id": "q_3", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 4, "type": "single", "stem": "马克思主义最根本的世界观和方法论是（　）", "options": [{"key": "A", "text": "剩余价值学说"}, {"key": "B", "text": "辩证唯物主义和历史唯物主义"}, {"key": "C", "text": "阶级斗争理论"}, {"key": "D", "text": "劳动价值论"}], "answer": "B", "id": "q_4", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 5, "type": "single", "stem": "马克思主义最鲜明的品格是（　）", "options": [{"key": "A", "text": "科学性"}, {"key": "B", "text": "人民性"}, {"key": "C", "text": "抽象性"}, {"key": "D", "text": "封闭性"}], "answer": "B", "id": "q_5", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 6, "type": "single", "stem": "马克思主义区别于其他理论体系的根本特征是（　）", "options": [{"key": "A", "text": "实践性"}, {"key": "B", "text": "思辨性"}, {"key": "C", "text": "神秘性"}, {"key": "D", "text": "排他性"}], "answer": "A", "id": "q_6", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 7, "type": "single", "stem": "学习马克思主义基本理论的根本方法是（　）", "options": [{"key": "A", "text": "理论联系实际"}, {"key": "B", "text": "死记硬背"}, {"key": "C", "text": "断章取义"}, {"key": "D", "text": "教条主义"}], "answer": "A", "id": "q_7", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 8, "type": "single", "stem": "马克思主义具有与时俱进的理论品格，这表明它是（　）", "options": [{"key": "A", "text": "开放发展的理论体系"}, {"key": "B", "text": "一成不变的教条"}, {"key": "C", "text": "封闭的知识系统"}, {"key": "D", "text": "纯粹的书斋学问"}], "answer": "A", "id": "q_8", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 9, "type": "single", "stem": "马克思主义理论体系的核心内容是（　）", "options": [{"key": "A", "text": "科学社会主义"}, {"key": "B", "text": "空想社会主义"}, {"key": "C", "text": "古典政治经济学"}, {"key": "D", "text": "德国古典哲学"}], "answer": "A", "id": "q_9", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 10, "type": "single", "stem": "马克思主义诞生的阶级基础是（　）", "options": [{"key": "A", "text": "无产阶级作为独立政治力量登上历史舞台"}, {"key": "B", "text": "资产阶级力量的壮大"}, {"key": "C", "text": "农民阶级的觉醒"}, {"key": "D", "text": "小资产阶级的兴起"}], "answer": "A", "id": "q_10", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 11, "type": "single", "stem": "马克思主义哲学的基本特征是（　）", "options": [{"key": "A", "text": "实践基础上科学性和革命性的统一"}, {"key": "B", "text": "纯思辨性"}, {"key": "C", "text": "神秘主义"}, {"key": "D", "text": "不可知论"}], "answer": "A", "id": "q_11", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 12, "type": "single", "stem": "马克思主义政治经济学的理论基石是（　）", "options": [{"key": "A", "text": "劳动价值论和剩余价值论"}, {"key": "B", "text": "空想社会主义"}, {"key": "C", "text": "阶级斗争学说"}, {"key": "D", "text": "国家学说"}], "answer": "A", "id": "q_12", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 13, "type": "single", "stem": "我们对待马克思主义的正确态度是（　）", "options": [{"key": "A", "text": "坚持与发展相统一"}, {"key": "B", "text": "照搬照抄"}, {"key": "C", "text": "全盘否定"}, {"key": "D", "text": "教条化理解"}], "answer": "A", "id": "q_13", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 14, "type": "single", "stem": "习近平新时代中国特色社会主义思想是马克思主义中国化时代化的（　）", "options": [{"key": "A", "text": "最新成果"}, {"key": "B", "text": "最初形态"}, {"key": "C", "text": "中间环节"}, {"key": "D", "text": "最终结论"}], "answer": "A", "id": "q_14", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 15, "type": "single", "stem": "马克思主义的根本价值目标是（　）", "options": [{"key": "A", "text": "实现以劳动人民为主体的最广大人民的根本利益"}, {"key": "B", "text": "维护少数人利益"}, {"key": "C", "text": "追求抽象自由"}, {"key": "D", "text": "维护资本利益"}], "answer": "A", "id": "q_15", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 16, "type": "single", "stem": "马克思一生最重要的两大发现是（　）", "options": [{"key": "A", "text": "唯物史观和剩余价值学说"}, {"key": "B", "text": "辩证法和形而上学"}, {"key": "C", "text": "经验和理性"}, {"key": "D", "text": "民主与法制"}], "answer": "A", "id": "q_16", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 17, "type": "single", "stem": "标志着马克思、恩格斯完成从唯心主义向唯物主义转变的著作是（　）", "options": [{"key": "A", "text": "《〈黑格尔法哲学批判〉导言》等早期著作"}, {"key": "B", "text": "《反杜林论》"}, {"key": "C", "text": "《资本论》"}, {"key": "D", "text": "《自然辩证法》"}], "answer": "A", "id": "q_17", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 18, "type": "single", "stem": "科学社会主义的直接理论来源是（　）", "options": [{"key": "A", "text": "法国空想社会主义"}, {"key": "B", "text": "德国古典哲学"}, {"key": "C", "text": "英国古典政治经济学"}, {"key": "D", "text": "古希腊哲学"}], "answer": "A", "id": "q_18", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 19, "type": "single", "stem": "马克思主义认为，社会主义必然代替资本主义是（　）", "options": [{"key": "A", "text": "历史的必然"}, {"key": "B", "text": "偶然的巧合"}, {"key": "C", "text": "主观的愿望"}, {"key": "D", "text": "外力的推动"}], "answer": "A", "id": "q_19", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 20, "type": "single", "stem": "马克思主义科学性的根本保证是（　）", "options": [{"key": "A", "text": "以实践为基础并接受实践检验"}, {"key": "B", "text": "逻辑推演"}, {"key": "C", "text": "权威论断"}, {"key": "D", "text": "主观直觉"}], "answer": "A", "id": "q_20", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 1, "type": "multi", "stem": "马克思主义的基本特征是（　）", "options": [{"key": "A", "text": "科学性"}, {"key": "B", "text": "发展性"}, {"key": "C", "text": "实践性"}, {"key": "D", "text": "人民性"}], "answer": "ABCD", "id": "q_21", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 2, "type": "multi", "stem": "马克思主义的三大组成部分是（　）", "options": [{"key": "A", "text": "马克思主义哲学"}, {"key": "B", "text": "马克思主义政治经济学"}, {"key": "C", "text": "科学社会主义"}, {"key": "D", "text": "空想社会主义"}], "answer": "ABC", "id": "q_22", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 3, "type": "multi", "stem": "马克思主义的基本方法包括（　）", "options": [{"key": "A", "text": "辩证分析方法"}, {"key": "B", "text": "历史分析方法"}, {"key": "C", "text": "阶级分析方法"}, {"key": "D", "text": "形而上学方法"}], "answer": "ABC", "id": "q_23", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 4, "type": "multi", "stem": "关于马克思主义的发展，说法正确的有（　）", "options": [{"key": "A", "text": "它是开放的、不断发展的理论体系"}, {"key": "B", "text": "它具有与时俱进的理论品格"}, {"key": "C", "text": "它是一成不变的教条"}, {"key": "D", "text": "它必须与各国具体实际相结合"}], "answer": "ABD", "id": "q_24", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 5, "type": "multi", "stem": "马克思主义中国化时代化的理论成果包括（　）", "options": [{"key": "A", "text": "毛泽东思想"}, {"key": "B", "text": "邓小平理论"}, {"key": "C", "text": "\"三个代表\"重要思想"}, {"key": "D", "text": "科学发展观"}, {"key": "E", "text": "习近平新时代中国特色社会主义思想"}], "answer": "ABCDE", "id": "q_25", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 6, "type": "multi", "stem": "马克思主义的鲜明特征表现在（　）", "options": [{"key": "A", "text": "科学性与革命性的统一"}, {"key": "B", "text": "理论与实践的统一"}, {"key": "C", "text": "继承与创新的统一"}, {"key": "D", "text": "封闭性与排他性"}], "answer": "ABC", "id": "q_26", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 7, "type": "multi", "stem": "马克思主义的当代价值体现在（　）", "options": [{"key": "A", "text": "观察当代世界变化的科学认识工具"}, {"key": "B", "text": "指引当代中国发展的行动指南"}, {"key": "C", "text": "引领人类社会进步的科学真理"}, {"key": "D", "text": "已被实践完全证伪"}], "answer": "ABC", "id": "q_27", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 8, "type": "multi", "stem": "下列属于马克思主义基本立场的有（　）", "options": [{"key": "A", "text": "坚持以人民为中心"}, {"key": "B", "text": "坚持无产阶级立场"}, {"key": "C", "text": "坚持为少数人服务"}, {"key": "D", "text": "坚持人类解放的价值追求"}], "answer": "ABD", "id": "q_28", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 9, "type": "multi", "stem": "马克思主义理论体系的品格包括（　）", "options": [{"key": "A", "text": "科学性"}, {"key": "B", "text": "革命性"}, {"key": "C", "text": "实践性"}, {"key": "D", "text": "开放性"}], "answer": "ABCD", "id": "q_29", "chapter": "导论", "chapter_id": "ch_0"}, {"num": 10, "type": "multi", "stem": "学习马克思主义理论应做到（　）", "options": [{"key": "A", "text": "坚持理论联系实际"}, {"key": "B", "text": "坚持问题导向"}, {"key": "C", "text": "坚持学以致用"}, {"key": "D", "text": "坚持断章取义"}], "answer": "ABC", "id": "q_30", "chapter": "导论", "chapter_id": "ch_0"}]}, {"id": "ch_1", "title": "第一章　世界的物质性及发展规律", "questions": [{"num": 1, "type": "single", "stem": "物质的唯一特性是（　）", "options": [{"key": "A", "text": "运动性"}, {"key": "B", "text": "客观实在性"}, {"key": "C", "text": "可知性"}, {"key": "D", "text": "永恒性"}], "answer": "B", "id": "q_31", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 2, "type": "single", "stem": "唯物辩证法的实质和核心是（　）", "options": [{"key": "A", "text": "质量互变规律"}, {"key": "B", "text": "否定之否定规律"}, {"key": "C", "text": "对立统一规律"}, {"key": "D", "text": "联系发展的观点"}], "answer": "C", "id": "q_32", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 3, "type": "single", "stem": "度是（　）", "options": [{"key": "A", "text": "事物质和量的统一"}, {"key": "B", "text": "事物的量"}, {"key": "C", "text": "事物的质"}, {"key": "D", "text": "事物的规模"}], "answer": "A", "id": "q_33", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 4, "type": "single", "stem": "唯物主义和唯心主义划分的依据是（　）", "options": [{"key": "A", "text": "对世界本原问题的不同回答"}, {"key": "B", "text": "对认识过程的不同看法"}, {"key": "C", "text": "对社会历史的不同理解"}, {"key": "D", "text": "对真理标准的不同主张"}], "answer": "A", "id": "q_34", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 5, "type": "single", "stem": "运动是物质的（　）", "options": [{"key": "A", "text": "根本属性"}, {"key": "B", "text": "唯一属性"}, {"key": "C", "text": "外在表现"}, {"key": "D", "text": "主观形式"}], "answer": "A", "id": "q_35", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 6, "type": "single", "stem": "\"前途是光明的，道路是曲折的\"体现的哲学道理是（　）", "options": [{"key": "A", "text": "质量互变规律"}, {"key": "B", "text": "否定之否定规律"}, {"key": "C", "text": "对立统一规律"}, {"key": "D", "text": "因果规律"}], "answer": "B", "id": "q_36", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 7, "type": "single", "stem": "哲学的基本问题是（　）", "options": [{"key": "A", "text": "物质和意识的关系问题"}, {"key": "B", "text": "认识和实践的关系问题"}, {"key": "C", "text": "社会存在和社会意识的关系问题"}, {"key": "D", "text": "真理和价值的关系问题"}], "answer": "A", "id": "q_37", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 8, "type": "single", "stem": "\"心外无物\"的观点属于（　）", "options": [{"key": "A", "text": "唯物主义"}, {"key": "B", "text": "客观唯心主义"}, {"key": "C", "text": "主观唯心主义"}, {"key": "D", "text": "二元论"}], "answer": "C", "id": "q_38", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 9, "type": "single", "stem": "古人说\"天行有常，不为尧存，不为桀亡\"，这体现了（　）", "options": [{"key": "A", "text": "客观规律性思想"}, {"key": "B", "text": "唯心主义思想"}, {"key": "C", "text": "相对主义思想"}, {"key": "D", "text": "不可知论思想"}], "answer": "A", "id": "q_39", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 10, "type": "single", "stem": "矛盾的两个基本属性是（　）", "options": [{"key": "A", "text": "普遍性和特殊性"}, {"key": "B", "text": "主要方面和次要方面"}, {"key": "C", "text": "同一性和斗争性"}, {"key": "D", "text": "必然性和偶然性"}], "answer": "C", "id": "q_40", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 11, "type": "single", "stem": "\"在对现存事物的肯定理解中包含对现存事物的否定理解\"，这是（　）", "options": [{"key": "A", "text": "形而上学的观点"}, {"key": "B", "text": "辩证的否定观"}, {"key": "C", "text": "相对主义的观点"}, {"key": "D", "text": "诡辩论的观点"}], "answer": "B", "id": "q_41", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 12, "type": "single", "stem": "下列体现\"内因是事物变化根据\"的是（　）", "options": [{"key": "A", "text": "近朱者赤"}, {"key": "B", "text": "打铁还需自身硬"}, {"key": "C", "text": "近墨者黑"}, {"key": "D", "text": "环境影响人"}], "answer": "B", "id": "q_42", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 13, "type": "single", "stem": "区分量变和质变的根本标志是（　）", "options": [{"key": "A", "text": "事物的变化是否超出度"}, {"key": "B", "text": "变化的快慢"}, {"key": "C", "text": "变化的大小"}, {"key": "D", "text": "变化的时间"}], "answer": "A", "id": "q_43", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 14, "type": "single", "stem": "主要矛盾和次要矛盾的关系是（　）", "options": [{"key": "A", "text": "主要矛盾决定事物发展，次要矛盾影响事物发展"}, {"key": "B", "text": "二者完全对立"}, {"key": "C", "text": "二者互不影响"}, {"key": "D", "text": "二者完全等同"}], "answer": "A", "id": "q_44", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 15, "type": "single", "stem": "下列属于形而上学观点的是（　）", "options": [{"key": "A", "text": "只见树木，不见森林"}, {"key": "B", "text": "一分为二"}, {"key": "C", "text": "对立统一"}, {"key": "D", "text": "具体分析"}], "answer": "A", "id": "q_45", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 16, "type": "single", "stem": "客观规律性与主观能动性的关系是（　）", "options": [{"key": "A", "text": "尊重规律是发挥能动性的前提"}, {"key": "B", "text": "二者互相排斥"}, {"key": "C", "text": "能动性不受规律制约"}, {"key": "D", "text": "规律可被创造"}], "answer": "A", "id": "q_46", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 17, "type": "single", "stem": "\"一切从实际出发\"的哲学依据是（　）", "options": [{"key": "A", "text": "世界的物质统一性原理"}, {"key": "B", "text": "唯心主义"}, {"key": "C", "text": "二元论"}, {"key": "D", "text": "不可知论"}], "answer": "A", "id": "q_47", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 18, "type": "single", "stem": "发展的实质是（　）", "options": [{"key": "A", "text": "新事物的产生和旧事物的灭亡"}, {"key": "B", "text": "数量的增减"}, {"key": "C", "text": "位置的移动"}, {"key": "D", "text": "循环往复"}], "answer": "A", "id": "q_48", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 19, "type": "single", "stem": "因果联系的特点之一是（　）", "options": [{"key": "A", "text": "原因在先、结果在后"}, {"key": "B", "text": "二者同时发生"}, {"key": "C", "text": "原因后于结果"}, {"key": "D", "text": "二者无先后"}], "answer": "A", "id": "q_49", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 20, "type": "single", "stem": "下列体现\"具体问题具体分析\"的是（　）", "options": [{"key": "A", "text": "对症下药、因地制宜"}, {"key": "B", "text": "一刀切"}, {"key": "C", "text": "生搬硬套"}, {"key": "D", "text": "千篇一律"}], "answer": "A", "id": "q_50", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 21, "type": "single", "stem": "意识的本质是（　）", "options": [{"key": "A", "text": "人脑的机能和客观世界的主观映象"}, {"key": "B", "text": "独立的精神实体"}, {"key": "C", "text": "物质本身"}, {"key": "D", "text": "主观自生的东西"}], "answer": "A", "id": "q_51", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 22, "type": "single", "stem": "唯物辩证法和形而上学的根本分歧在于（　）", "options": [{"key": "A", "text": "是否承认矛盾、承认内部矛盾是事物发展的动力"}, {"key": "B", "text": "是否承认联系"}, {"key": "C", "text": "是否承认发展"}, {"key": "D", "text": "是否承认运动"}], "answer": "A", "id": "q_52", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 23, "type": "single", "stem": "现实性与可能性的关系是（　）", "options": [{"key": "A", "text": "可能性在一定条件下可转化为现实性"}, {"key": "B", "text": "二者完全等同"}, {"key": "C", "text": "二者互不相干"}, {"key": "D", "text": "现实性不能转化为可能性"}], "answer": "A", "id": "q_53", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 24, "type": "single", "stem": "矛盾分析方法的根本要求是（　）", "options": [{"key": "A", "text": "坚持两点论与重点论的统一、具体问题具体分析"}, {"key": "B", "text": "只看主要矛盾"}, {"key": "C", "text": "只看次要矛盾"}, {"key": "D", "text": "否认矛盾"}], "answer": "A", "id": "q_54", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 25, "type": "single", "stem": "辩证否定的实质是（　）", "options": [{"key": "A", "text": "联系"}, {"key": "B", "text": "发展"}, {"key": "C", "text": "矛盾"}, {"key": "D", "text": "扬弃"}], "answer": "D", "id": "q_55", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 26, "type": "single", "stem": "唯物辩证法本质上是（　）", "options": [{"key": "A", "text": "对立统一的"}, {"key": "B", "text": "批判的革命的"}, {"key": "C", "text": "普遍联系的"}, {"key": "D", "text": "永恒发展的"}], "answer": "B", "id": "q_56", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 1, "type": "multi", "stem": "辩证唯物主义物质范畴的意义在于（　）", "options": [{"key": "A", "text": "坚持了唯物主义一元论"}, {"key": "B", "text": "坚持了能动的反映论和可知论"}, {"key": "C", "text": "体现了唯物论和辩证法的统一"}, {"key": "D", "text": "否定了世界的物质性"}], "answer": "ABC", "id": "q_57", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 2, "type": "multi", "stem": "量变和质变的辩证关系是（　）", "options": [{"key": "A", "text": "量变是质变的必要准备"}, {"key": "B", "text": "质变是量变的必然结果"}, {"key": "C", "text": "二者相互渗透"}, {"key": "D", "text": "二者互不相关"}], "answer": "ABC", "id": "q_58", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 3, "type": "multi", "stem": "矛盾的特殊性表现为（　）", "options": [{"key": "A", "text": "不同事物矛盾各不相同"}, {"key": "B", "text": "同一事物在不同发展阶段各有特点"}, {"key": "C", "text": "矛盾双方各有其特点"}, {"key": "D", "text": "矛盾无处不在无时不有"}], "answer": "ABC", "id": "q_59", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 4, "type": "multi", "stem": "关于运动和静止的正确表述有（　）", "options": [{"key": "A", "text": "运动是绝对的"}, {"key": "B", "text": "静止是相对的"}, {"key": "C", "text": "静止是运动的特殊状态"}, {"key": "D", "text": "静止就是不运动"}], "answer": "ABC", "id": "q_60", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 5, "type": "multi", "stem": "矛盾普遍性和特殊性的关系是（　）", "options": [{"key": "A", "text": "共性和个性的关系"}, {"key": "B", "text": "一般和个别的关系"}, {"key": "C", "text": "共性寓于个性之中"}, {"key": "D", "text": "完全等同的关系"}], "answer": "ABC", "id": "q_61", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 6, "type": "multi", "stem": "新生事物必然战胜旧事物，因为（　）", "options": [{"key": "A", "text": "它符合事物发展的必然趋势"}, {"key": "B", "text": "它具有强大生命力"}, {"key": "C", "text": "它克服了旧事物的消极因素"}, {"key": "D", "text": "它一经产生就完美无缺"}], "answer": "ABC", "id": "q_62", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 7, "type": "multi", "stem": "意识的能动作用表现在（　）", "options": [{"key": "A", "text": "目的性和计划性"}, {"key": "B", "text": "创造性"}, {"key": "C", "text": "指导实践改造世界"}, {"key": "D", "text": "调控人的行为"}, {"key": "E", "text": "摆脱物质独立存在"}], "answer": "ABCD", "id": "q_63", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 8, "type": "multi", "stem": "关于联系的说法正确的有（　）", "options": [{"key": "A", "text": "联系具有客观性"}, {"key": "B", "text": "联系具有普遍性"}, {"key": "C", "text": "联系具有多样性"}, {"key": "D", "text": "联系具有条件性"}, {"key": "E", "text": "联系是主观臆造的"}], "answer": "ABCD", "id": "q_64", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 9, "type": "multi", "stem": "世界物质统一性原理的内容包括（　）", "options": [{"key": "A", "text": "世界统一于物质"}, {"key": "B", "text": "物质世界的统一是多样性的统一"}, {"key": "C", "text": "世界的本原是精神"}, {"key": "D", "text": "由科学和哲学长期发展证明"}], "answer": "ABD", "id": "q_65", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 10, "type": "multi", "stem": "下列属于矛盾分析方法的有（　）", "options": [{"key": "A", "text": "两点论与重点论相统一"}, {"key": "B", "text": "具体问题具体分析"}, {"key": "C", "text": "抓主要矛盾和矛盾的主要方面"}, {"key": "D", "text": "一刀切、绝对化"}], "answer": "ABC", "id": "q_66", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 11, "type": "multi", "stem": "唯物辩证法三大基本规律是（　）", "options": [{"key": "A", "text": "对立统一规律"}, {"key": "B", "text": "质量互变规律"}, {"key": "C", "text": "否定之否定规律"}, {"key": "D", "text": "因果规律"}], "answer": "ABC", "id": "q_67", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 12, "type": "multi", "stem": "下列属于联系多样性的有（　）", "options": [{"key": "A", "text": "直接联系与间接联系"}, {"key": "B", "text": "内部联系与外部联系"}, {"key": "C", "text": "本质联系与非本质联系"}, {"key": "D", "text": "必然联系与偶然联系"}], "answer": "ABCD", "id": "q_68", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 13, "type": "multi", "stem": "辩证否定观的基本内容包括（　）", "options": [{"key": "A", "text": "否定是事物的自我否定"}, {"key": "B", "text": "否定是发展的环节"}, {"key": "C", "text": "否定是联系的环节"}, {"key": "D", "text": "否定的实质是扬弃"}], "answer": "ABCD", "id": "q_69", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 14, "type": "multi", "stem": "下列属于主观唯心主义的有（　）", "options": [{"key": "A", "text": "心外无物"}, {"key": "B", "text": "存在就是被感知"}, {"key": "C", "text": "理在事先"}, {"key": "D", "text": "我思故我在"}], "answer": "ABD", "id": "q_70", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 15, "type": "multi", "stem": "下列属于客观唯心主义的有（　）", "options": [{"key": "A", "text": "理在事先"}, {"key": "B", "text": "绝对精神决定世界"}, {"key": "C", "text": "心外无物"}, {"key": "D", "text": "存在就是被感知"}], "answer": "AB", "id": "q_71", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 16, "type": "multi", "stem": "事物发展的前进性与曲折性表明（　）", "options": [{"key": "A", "text": "前途是光明的"}, {"key": "B", "text": "道路是曲折的"}, {"key": "C", "text": "要准备走曲折的路"}, {"key": "D", "text": "发展是一帆风顺的"}], "answer": "ABC", "id": "q_72", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 17, "type": "multi", "stem": "规律的特点包括（　）", "options": [{"key": "A", "text": "客观性"}, {"key": "B", "text": "普遍性"}, {"key": "C", "text": "稳定性"}, {"key": "D", "text": "可创造性"}], "answer": "ABC", "id": "q_73", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 18, "type": "multi", "stem": "关于必然性和偶然性，正确的有（　）", "options": [{"key": "A", "text": "必然性通过偶然性开辟道路"}, {"key": "B", "text": "偶然性受必然性制约"}, {"key": "C", "text": "二者相互联系、相互依存"}, {"key": "D", "text": "二者完全对立"}], "answer": "ABC", "id": "q_74", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}, {"num": 19, "type": "multi", "stem": "关于内容与形式的关系，正确的有（　）", "options": [{"key": "A", "text": "内容决定形式"}, {"key": "B", "text": "形式反作用于内容"}, {"key": "C", "text": "形式可脱离内容"}, {"key": "D", "text": "内容与形式相互统一"}], "answer": "ABD", "id": "q_75", "chapter": "第一章　世界的物质性及发展规律", "chapter_id": "ch_1"}]}, {"id": "ch_2", "title": "第二章　实践与认识及其发展规律", "questions": [{"num": 1, "type": "single", "stem": "实践是检验真理的唯一标准，这是由（　）决定的", "options": [{"key": "A", "text": "实践的特点"}, {"key": "B", "text": "真理的本性和实践的特点"}, {"key": "C", "text": "客观事物的本性"}, {"key": "D", "text": "人的主观需要"}], "answer": "B", "id": "q_76", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 2, "type": "single", "stem": "感性认识和理性认识统一的基础是（　）", "options": [{"key": "A", "text": "感觉"}, {"key": "B", "text": "表象"}, {"key": "C", "text": "实践"}, {"key": "D", "text": "概念"}], "answer": "C", "id": "q_77", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 3, "type": "single", "stem": "认识过程的第二次飞跃是（　）", "options": [{"key": "A", "text": "从感性认识到理性认识"}, {"key": "B", "text": "从理性认识到实践"}, {"key": "C", "text": "从实践到认识"}, {"key": "D", "text": "从抽象到具体"}], "answer": "B", "id": "q_78", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 4, "type": "single", "stem": "辩证唯物主义认识论的首要的、基本的观点是（　）", "options": [{"key": "A", "text": "实践的观点"}, {"key": "B", "text": "反映的观点"}, {"key": "C", "text": "可知论的观点"}, {"key": "D", "text": "辩证的观点"}], "answer": "A", "id": "q_79", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 5, "type": "single", "stem": "真理和谬误的关系是（　）", "options": [{"key": "A", "text": "可以相互转化"}, {"key": "B", "text": "完全对立、毫无联系"}, {"key": "C", "text": "是主观对客观的符合"}, {"key": "D", "text": "没有确定界限"}], "answer": "A", "id": "q_80", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 6, "type": "single", "stem": "下列关于真理与价值关系的说法，正确的是（　）", "options": [{"key": "A", "text": "二者在实践中相互制约、相互促进"}, {"key": "B", "text": "二者总是对立的"}, {"key": "C", "text": "价值高于真理"}, {"key": "D", "text": "真理与价值无关"}], "answer": "A", "id": "q_81", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 7, "type": "single", "stem": "认识的主体是（　）", "options": [{"key": "A", "text": "人的大脑"}, {"key": "B", "text": "从事实践活动和认识活动的人"}, {"key": "C", "text": "客观事物"}, {"key": "D", "text": "认识的工具"}], "answer": "B", "id": "q_82", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 8, "type": "single", "stem": "真理的绝对性和相对性是（　）", "options": [{"key": "A", "text": "同一真理的两重属性"}, {"key": "B", "text": "两种不同的真理"}, {"key": "C", "text": "相互排斥的"}, {"key": "D", "text": "主观随意的"}], "answer": "A", "id": "q_83", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 9, "type": "single", "stem": "认识的本质是（　）", "options": [{"key": "A", "text": "主体在实践基础上对客体的能动反映"}, {"key": "B", "text": "主体对客体的直观反映"}, {"key": "C", "text": "主观自生"}, {"key": "D", "text": "客观事物本身"}], "answer": "A", "id": "q_84", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 10, "type": "single", "stem": "实践的最基本形式是（　）", "options": [{"key": "A", "text": "物质生产实践"}, {"key": "B", "text": "社会政治实践"}, {"key": "C", "text": "科学文化实践"}, {"key": "D", "text": "纯思维活动"}], "answer": "A", "id": "q_85", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 11, "type": "single", "stem": "感性认识的形式包括（　）", "options": [{"key": "A", "text": "感觉、知觉、表象"}, {"key": "B", "text": "概念、判断、推理"}, {"key": "C", "text": "分析与综合"}, {"key": "D", "text": "归纳与演绎"}], "answer": "A", "id": "q_86", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 12, "type": "single", "stem": "理性认识的形式包括（　）", "options": [{"key": "A", "text": "概念、判断、推理"}, {"key": "B", "text": "感觉、知觉、表象"}, {"key": "C", "text": "情感、意志"}, {"key": "D", "text": "欲望、冲动"}], "answer": "A", "id": "q_87", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 13, "type": "single", "stem": "真理的客观性是指（　）", "options": [{"key": "A", "text": "真理的内容是客观的，检验标准是客观的"}, {"key": "B", "text": "真理是主观的"}, {"key": "C", "text": "真理因人而异"}, {"key": "D", "text": "真理随意可变"}], "answer": "A", "id": "q_88", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 14, "type": "single", "stem": "认识运动的规律是（　）", "options": [{"key": "A", "text": "实践—认识—再实践—再认识"}, {"key": "B", "text": "认识—实践"}, {"key": "C", "text": "感性—理性—感性"}, {"key": "D", "text": "概念—判断—推理"}], "answer": "A", "id": "q_89", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 15, "type": "single", "stem": "检验认识真理性的唯一标准是（　）", "options": [{"key": "A", "text": "实践"}, {"key": "B", "text": "权威"}, {"key": "C", "text": "多数人的意见"}, {"key": "D", "text": "逻辑推理"}], "answer": "A", "id": "q_90", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 16, "type": "single", "stem": "价值评价的特点之一是（　）", "options": [{"key": "A", "text": "以主体的需要为尺度"}, {"key": "B", "text": "完全客观、不涉主体"}, {"key": "C", "text": "与主体无关"}, {"key": "D", "text": "无标准可循"}], "answer": "A", "id": "q_91", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 1, "type": "multi", "stem": "实践对认识的决定作用表现在（　）", "options": [{"key": "A", "text": "实践是认识的来源"}, {"key": "B", "text": "实践是认识发展的动力"}, {"key": "C", "text": "实践是认识的目的和检验标准"}, {"key": "D", "text": "实践可以代替认识"}], "answer": "ABC", "id": "q_92", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 2, "type": "multi", "stem": "认识运动的反复性和无限性表明（　）", "options": [{"key": "A", "text": "认识是一个永无止境的过程"}, {"key": "B", "text": "认识是螺旋式上升的"}, {"key": "C", "text": "认识一次即可完成"}, {"key": "D", "text": "真理是不断发展的"}], "answer": "ABD", "id": "q_93", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 3, "type": "multi", "stem": "下列属于辩证思维方法的有（　）", "options": [{"key": "A", "text": "归纳与演绎"}, {"key": "B", "text": "分析与综合"}, {"key": "C", "text": "抽象与具体"}, {"key": "D", "text": "主观臆断"}], "answer": "ABC", "id": "q_94", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 4, "type": "multi", "stem": "下列属于非理性因素的有（　）", "options": [{"key": "A", "text": "情感"}, {"key": "B", "text": "意志"}, {"key": "C", "text": "灵感"}, {"key": "D", "text": "逻辑推理"}], "answer": "ABC", "id": "q_95", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 5, "type": "multi", "stem": "实践的基本形式有（　）", "options": [{"key": "A", "text": "物质生产实践"}, {"key": "B", "text": "社会政治实践"}, {"key": "C", "text": "科学文化实践"}, {"key": "D", "text": "纯思维活动"}, {"key": "E", "text": "动物本能活动"}], "answer": "ABC", "id": "q_96", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 6, "type": "multi", "stem": "真理的特性包括（　）", "options": [{"key": "A", "text": "客观性"}, {"key": "B", "text": "绝对性"}, {"key": "C", "text": "相对性"}, {"key": "D", "text": "具体性"}, {"key": "E", "text": "主观随意性"}], "answer": "ABCD", "id": "q_97", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 7, "type": "multi", "stem": "真理与价值的关系是（　）", "options": [{"key": "A", "text": "二者在实践中相互制约"}, {"key": "B", "text": "真理是价值的基础"}, {"key": "C", "text": "成功的实践是二者的统一"}, {"key": "D", "text": "二者总是对立"}], "answer": "ABC", "id": "q_98", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 8, "type": "multi", "stem": "实践的特点包括（　）", "options": [{"key": "A", "text": "客观物质性"}, {"key": "B", "text": "自觉能动性"}, {"key": "C", "text": "社会历史性"}, {"key": "D", "text": "主观随意性"}], "answer": "ABC", "id": "q_99", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 9, "type": "multi", "stem": "认识运动的基本规律包括（　）", "options": [{"key": "A", "text": "从感性认识到理性认识"}, {"key": "B", "text": "从理性认识到实践"}, {"key": "C", "text": "认识运动不断反复和无限发展"}, {"key": "D", "text": "认识一次完成"}], "answer": "ABC", "id": "q_100", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 10, "type": "multi", "stem": "真理的绝对性表现在（　）", "options": [{"key": "A", "text": "真理内容的客观性"}, {"key": "B", "text": "人类认识能力的无限性"}, {"key": "C", "text": "真理是对客观世界的正确反映"}, {"key": "D", "text": "真理是主观的"}], "answer": "ABC", "id": "q_101", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 11, "type": "multi", "stem": "真理的相对性表现在（　）", "options": [{"key": "A", "text": "广度的有条件性"}, {"key": "B", "text": "深度的近似性"}, {"key": "C", "text": "真理是绝对正确的最终结论"}, {"key": "D", "text": "真理是主观的"}], "answer": "AB", "id": "q_102", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 12, "type": "multi", "stem": "价值评价的基本要求包括（　）", "options": [{"key": "A", "text": "坚持真理尺度与价值尺度的统一"}, {"key": "B", "text": "坚持人民立场"}, {"key": "C", "text": "反对主观随意性"}, {"key": "D", "text": "以个人好恶为准"}], "answer": "ABC", "id": "q_103", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 13, "type": "multi", "stem": "认识的主体与客体的关系包括（　）", "options": [{"key": "A", "text": "实践关系"}, {"key": "B", "text": "认识关系"}, {"key": "C", "text": "价值关系"}, {"key": "D", "text": "审美关系"}], "answer": "ABCD", "id": "q_104", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 14, "type": "multi", "stem": "关于感性认识和理性认识的关系，正确的有（　）", "options": [{"key": "A", "text": "理性认识依赖感性认识"}, {"key": "B", "text": "感性认识有待发展为理性认识"}, {"key": "C", "text": "二者相互渗透"}, {"key": "D", "text": "二者互相排斥"}], "answer": "ABC", "id": "q_105", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}, {"num": 15, "type": "multi", "stem": "任何客观真理都是（　）的统一", "options": [{"key": "A", "text": "绝对性"}, {"key": "B", "text": "社会历史性"}, {"key": "C", "text": "主观性"}, {"key": "D", "text": "相对性"}], "answer": "AD", "id": "q_106", "chapter": "第二章　实践与认识及其发展规律", "chapter_id": "ch_2"}]}, {"id": "ch_3", "title": "第三章　人类社会及其发展规律", "questions": [{"num": 1, "type": "single", "stem": "社会历史观的基本问题是（　）", "options": [{"key": "A", "text": "生产力和生产关系的关系问题"}, {"key": "B", "text": "社会存在和社会意识的关系问题"}, {"key": "C", "text": "经济基础和上层建筑的关系问题"}, {"key": "D", "text": "个人和群众的关系问题"}], "answer": "B", "id": "q_107", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 2, "type": "single", "stem": "社会发展的最终决定力量是（　）", "options": [{"key": "A", "text": "生产力"}, {"key": "B", "text": "生产关系"}, {"key": "C", "text": "物质生产方式"}, {"key": "D", "text": "地理环境"}], "answer": "A", "id": "q_108", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 3, "type": "single", "stem": "人的本质在其现实性上是（　）", "options": [{"key": "A", "text": "一切社会关系的总和"}, {"key": "B", "text": "自然属性"}, {"key": "C", "text": "理性"}, {"key": "D", "text": "单个人所固有的抽象物"}], "answer": "A", "id": "q_109", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 4, "type": "single", "stem": "生产关系一定要适合生产力状况的规律是（　）", "options": [{"key": "A", "text": "人类社会发展的基本规律之一"}, {"key": "B", "text": "资本主义特有的规律"}, {"key": "C", "text": "社会主义特有的规律"}, {"key": "D", "text": "自然界的规律"}], "answer": "A", "id": "q_110", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 5, "type": "single", "stem": "历史唯物主义认为，社会意识是（　）", "options": [{"key": "A", "text": "社会存在的反映"}, {"key": "B", "text": "纯粹主观自生的"}, {"key": "C", "text": "上帝赋予的"}, {"key": "D", "text": "与社会存在无关"}], "answer": "A", "id": "q_111", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 6, "type": "single", "stem": "国家的实质是（　）", "options": [{"key": "A", "text": "阶级统治的工具"}, {"key": "B", "text": "全民利益的代表"}, {"key": "C", "text": "社会管理的机构"}, {"key": "D", "text": "道德教化的机关"}], "answer": "A", "id": "q_112", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 7, "type": "single", "stem": "经济基础是指（　）", "options": [{"key": "A", "text": "由社会发展一定阶段生产力所决定的生产关系的总和"}, {"key": "B", "text": "全部生产关系"}, {"key": "C", "text": "生产力总和"}, {"key": "D", "text": "上层建筑总和"}], "answer": "A", "id": "q_113", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 8, "type": "single", "stem": "上层建筑的核心是（　）", "options": [{"key": "A", "text": "国家政权"}, {"key": "B", "text": "法律"}, {"key": "C", "text": "哲学"}, {"key": "D", "text": "道德"}], "answer": "A", "id": "q_114", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 9, "type": "single", "stem": "生产关系中起决定作用的是（　）", "options": [{"key": "A", "text": "生产资料所有制关系"}, {"key": "B", "text": "产品分配关系"}, {"key": "C", "text": "人们在生产中的地位"}, {"key": "D", "text": "交换关系"}], "answer": "A", "id": "q_115", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 10, "type": "single", "stem": "社会意识相对独立性的突出表现是（　）", "options": [{"key": "A", "text": "与社会存在发展不同步"}, {"key": "B", "text": "历史继承性"}, {"key": "C", "text": "对社会存在的反作用"}, {"key": "D", "text": "各形式间的相互影响"}], "answer": "C", "id": "q_116", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 11, "type": "single", "stem": "社会基本矛盾包括（　）", "options": [{"key": "A", "text": "生产力与生产关系的矛盾、经济基础与上层建筑的矛盾"}, {"key": "B", "text": "阶级矛盾"}, {"key": "C", "text": "城乡矛盾"}, {"key": "D", "text": "个人与社会矛盾"}], "answer": "A", "id": "q_117", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 12, "type": "single", "stem": "阶级产生的根本原因是（　）", "options": [{"key": "A", "text": "生产资料私有制的出现"}, {"key": "B", "text": "暴力掠夺"}, {"key": "C", "text": "人的本性"}, {"key": "D", "text": "自然分工"}], "answer": "A", "id": "q_118", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 13, "type": "single", "stem": "阶级斗争在阶级社会发展中的作用是（　）", "options": [{"key": "A", "text": "推动社会发展的直接动力"}, {"key": "B", "text": "唯一动力"}, {"key": "C", "text": "无关紧要的因素"}, {"key": "D", "text": "阻碍因素"}], "answer": "A", "id": "q_119", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 14, "type": "single", "stem": "人民群众是历史创造者的原理要求我们（　）", "options": [{"key": "A", "text": "坚持群众路线"}, {"key": "B", "text": "坚持英雄史观"}, {"key": "C", "text": "坚持精英政治"}, {"key": "D", "text": "忽视群众作用"}], "answer": "A", "id": "q_120", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 15, "type": "single", "stem": "社会形态更替的统一性和多样性表明（　）", "options": [{"key": "A", "text": "社会发展既有共同规律又有各自特点"}, {"key": "B", "text": "无规律可循"}, {"key": "C", "text": "完全随机"}, {"key": "D", "text": "完全一致"}], "answer": "A", "id": "q_121", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 16, "type": "single", "stem": "生产力中最活跃的因素是（　）", "options": [{"key": "A", "text": "劳动者"}, {"key": "B", "text": "劳动资料"}, {"key": "C", "text": "劳动对象"}, {"key": "D", "text": "生产工具"}], "answer": "A", "id": "q_122", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 17, "type": "single", "stem": "上层建筑对经济基础的反作用表现为（　）", "options": [{"key": "A", "text": "为自己的经济基础服务"}, {"key": "B", "text": "与社会发展无关"}, {"key": "C", "text": "可以脱离经济基础"}, {"key": "D", "text": "总是阻碍社会发展"}], "answer": "A", "id": "q_123", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 18, "type": "single", "stem": "社会存在与社会意识的关系是（　）", "options": [{"key": "A", "text": "社会存在决定社会意识，社会意识反作用于社会存在"}, {"key": "B", "text": "社会意识决定社会存在"}, {"key": "C", "text": "二者互不影响"}, {"key": "D", "text": "二者完全等同"}], "answer": "A", "id": "q_124", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 19, "type": "single", "stem": "社会革命的根本问题是（　）", "options": [{"key": "A", "text": "国家政权问题"}, {"key": "B", "text": "分配问题"}, {"key": "C", "text": "观念问题"}, {"key": "D", "text": "民族问题"}], "answer": "A", "id": "q_125", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 20, "type": "single", "stem": "衡量社会进步的根本标准是（　）", "options": [{"key": "A", "text": "生产力的发展"}, {"key": "B", "text": "人口的多少"}, {"key": "C", "text": "疆域的大小"}, {"key": "D", "text": "观念的新旧"}], "answer": "A", "id": "q_126", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 1, "type": "multi", "stem": "社会存在包括（　）", "options": [{"key": "A", "text": "自然地理环境"}, {"key": "B", "text": "人口因素"}, {"key": "C", "text": "物质生产方式"}, {"key": "D", "text": "政治法律制度"}], "answer": "ABC", "id": "q_127", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 2, "type": "multi", "stem": "生产力的基本要素有（　）", "options": [{"key": "A", "text": "劳动者"}, {"key": "B", "text": "劳动资料"}, {"key": "C", "text": "劳动对象"}, {"key": "D", "text": "生产资料所有制"}], "answer": "ABC", "id": "q_128", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 3, "type": "multi", "stem": "人民群众是历史的创造者，表现在（　）", "options": [{"key": "A", "text": "是社会物质财富的创造者"}, {"key": "B", "text": "是社会精神财富的创造者"}, {"key": "C", "text": "是社会变革的决定力量"}, {"key": "D", "text": "是随心所欲的历史主宰"}], "answer": "ABC", "id": "q_129", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 4, "type": "multi", "stem": "社会意识的相对独立性表现为（　）", "options": [{"key": "A", "text": "与社会存在发展的不完全同步性"}, {"key": "B", "text": "历史继承性"}, {"key": "C", "text": "各形式之间相互影响"}, {"key": "D", "text": "可以完全脱离社会存在"}], "answer": "ABC", "id": "q_130", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 5, "type": "multi", "stem": "下列属于社会意识形式的有（　）", "options": [{"key": "A", "text": "政治法律思想"}, {"key": "B", "text": "道德"}, {"key": "C", "text": "艺术"}, {"key": "D", "text": "哲学"}], "answer": "ABCD", "id": "q_131", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 6, "type": "multi", "stem": "上层建筑包括（　）", "options": [{"key": "A", "text": "政治上层建筑"}, {"key": "B", "text": "思想上层建筑"}, {"key": "C", "text": "观念上层建筑"}, {"key": "D", "text": "生产关系"}], "answer": "ABC", "id": "q_132", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 7, "type": "multi", "stem": "正确评价杰出人物的作用应看到（　）", "options": [{"key": "A", "text": "他们是历史任务的提出者"}, {"key": "B", "text": "他们是历史活动的组织者"}, {"key": "C", "text": "他们能加速或延缓历史进程"}, {"key": "D", "text": "他们可以改变历史发展的基本方向"}], "answer": "ABC", "id": "q_133", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 8, "type": "multi", "stem": "社会形态更替的统一性和多样性根源于（　）", "options": [{"key": "A", "text": "社会发展的必然性"}, {"key": "B", "text": "人们的历史选择性"}, {"key": "C", "text": "社会发展的偶然性"}, {"key": "D", "text": "杰出人物的选择"}], "answer": "AB", "id": "q_134", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 9, "type": "multi", "stem": "经济基础与上层建筑的辩证关系是（　）", "options": [{"key": "A", "text": "经济基础决定上层建筑的产生、性质和变革"}, {"key": "B", "text": "上层建筑对经济基础具有反作用"}, {"key": "C", "text": "二者矛盾运动推动社会发展"}, {"key": "D", "text": "上层建筑可以脱离经济基础"}], "answer": "ABC", "id": "q_135", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 10, "type": "multi", "stem": "社会基本矛盾包括（　）", "options": [{"key": "A", "text": "生产力与生产关系的矛盾"}, {"key": "B", "text": "经济基础与上层建筑的矛盾"}, {"key": "C", "text": "阶级矛盾"}, {"key": "D", "text": "城乡矛盾"}], "answer": "AB", "id": "q_136", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 11, "type": "multi", "stem": "生产力与生产关系的辩证关系是（　）", "options": [{"key": "A", "text": "生产力决定生产关系"}, {"key": "B", "text": "生产关系反作用于生产力"}, {"key": "C", "text": "生产关系适合生产力时促进发展"}, {"key": "D", "text": "二者可以长期完全脱节"}], "answer": "ABC", "id": "q_137", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 12, "type": "multi", "stem": "社会发展动力的构成包括（　）", "options": [{"key": "A", "text": "社会基本矛盾"}, {"key": "B", "text": "阶级斗争"}, {"key": "C", "text": "革命与改革"}, {"key": "D", "text": "科学技术"}], "answer": "ABCD", "id": "q_138", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 13, "type": "multi", "stem": "人民群众创造历史的作用受制约于（　）", "options": [{"key": "A", "text": "一定社会的经济条件"}, {"key": "B", "text": "一定社会的政治条件"}, {"key": "C", "text": "一定社会的精神条件"}, {"key": "D", "text": "个人的主观意志"}], "answer": "ABC", "id": "q_139", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 14, "type": "multi", "stem": "关于人的本质，说法正确的有（　）", "options": [{"key": "A", "text": "人的本质在其现实性上是一切社会关系的总和"}, {"key": "B", "text": "人的本质是具体的、历史的"}, {"key": "C", "text": "人的本质由自然属性决定"}, {"key": "D", "text": "人的本质不变"}], "answer": "AB", "id": "q_140", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 15, "type": "multi", "stem": "社会改革的作用包括（　）", "options": [{"key": "A", "text": "解决社会基本矛盾"}, {"key": "B", "text": "推动社会进步"}, {"key": "C", "text": "是社会制度的自我完善"}, {"key": "D", "text": "完全否定社会制度"}], "answer": "ABC", "id": "q_141", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 16, "type": "multi", "stem": "科学技术的社会作用包括（　）", "options": [{"key": "A", "text": "推动生产力发展"}, {"key": "B", "text": "促进社会变革"}, {"key": "C", "text": "可能带来负面效应"}, {"key": "D", "text": "与社会发展无关"}], "answer": "ABC", "id": "q_142", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 17, "type": "multi", "stem": "下列属于社会心理的有（　）", "options": [{"key": "A", "text": "情绪"}, {"key": "B", "text": "感情"}, {"key": "C", "text": "风俗习惯"}, {"key": "D", "text": "系统化的哲学理论"}], "answer": "ABC", "id": "q_143", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 18, "type": "multi", "stem": "社会意识形式包括（　）", "options": [{"key": "A", "text": "政治法律思想"}, {"key": "B", "text": "道德、艺术"}, {"key": "C", "text": "宗教、哲学"}, {"key": "D", "text": "自然科学"}], "answer": "ABCD", "id": "q_144", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}, {"num": 19, "type": "multi", "stem": "下列关于生产力与生产关系辩证关系的说法，正确的是（　）", "options": [{"key": "A", "text": "生产力决定生产关系"}, {"key": "B", "text": "生产关系决定生产力"}, {"key": "C", "text": "生产力反作用生产关系"}, {"key": "D", "text": "生产关系反作用生产力"}], "answer": "AD", "id": "q_145", "chapter": "第三章　人类社会及其发展规律", "chapter_id": "ch_3"}]}, {"id": "ch_4", "title": "第四、五章　资本主义的本质及规律与发展趋势", "questions": [{"num": 1, "type": "single", "stem": "商品的二因素是（　）", "options": [{"key": "A", "text": "使用价值和价值"}, {"key": "B", "text": "具体劳动和抽象劳动"}, {"key": "C", "text": "价值和交换价值"}, {"key": "D", "text": "价格和价值"}], "answer": "A", "id": "q_146", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 2, "type": "single", "stem": "剩余价值的源泉是（　）", "options": [{"key": "A", "text": "不变资本"}, {"key": "B", "text": "雇佣工人的剩余劳动"}, {"key": "C", "text": "流通领域"}, {"key": "D", "text": "资本家的管理"}], "answer": "B", "id": "q_147", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 3, "type": "single", "stem": "资本主义经济危机的实质是（　）", "options": [{"key": "A", "text": "生产绝对过剩"}, {"key": "B", "text": "生产相对过剩"}, {"key": "C", "text": "货币短缺"}, {"key": "D", "text": "消费不足"}], "answer": "B", "id": "q_148", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 4, "type": "single", "stem": "资本主义的基本矛盾是（　）", "options": [{"key": "A", "text": "生产社会化和生产资料资本主义私人占有之间的矛盾"}, {"key": "B", "text": "生产和消费的矛盾"}, {"key": "C", "text": "工人和农民的矛盾"}, {"key": "D", "text": "城市和乡村的矛盾"}], "answer": "A", "id": "q_149", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 5, "type": "single", "stem": "商品价值量由（　）决定", "options": [{"key": "A", "text": "社会必要劳动时间"}, {"key": "B", "text": "个别劳动时间"}, {"key": "C", "text": "使用价值大小"}, {"key": "D", "text": "供求关系"}], "answer": "A", "id": "q_150", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 6, "type": "single", "stem": "货币转化为资本的前提是（　）", "options": [{"key": "A", "text": "劳动力成为商品"}, {"key": "B", "text": "商品交换发达"}, {"key": "C", "text": "货币积累充分"}, {"key": "D", "text": "市场竞争激烈"}], "answer": "A", "id": "q_151", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 7, "type": "single", "stem": "资本积累的实质是（　）", "options": [{"key": "A", "text": "剩余价值的资本化"}, {"key": "B", "text": "货币的贮藏"}, {"key": "C", "text": "商品的交换"}, {"key": "D", "text": "简单再生产"}], "answer": "A", "id": "q_152", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 8, "type": "single", "stem": "国家垄断资本主义的实质是（　）", "options": [{"key": "A", "text": "私人垄断资本利用国家政权为其服务"}, {"key": "B", "text": "消灭了私有制"}, {"key": "C", "text": "实现了社会公平"}, {"key": "D", "text": "消除了经济危机"}], "answer": "A", "id": "q_153", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 9, "type": "single", "stem": "垄断资本主义最基本的特征之一是（　）", "options": [{"key": "A", "text": "自由竞争"}, {"key": "B", "text": "垄断组织在经济生活中起决定作用"}, {"key": "C", "text": "国家消亡"}, {"key": "D", "text": "按需分配"}], "answer": "B", "id": "q_154", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 10, "type": "single", "stem": "资本主义政治制度的核心是（　）", "options": [{"key": "A", "text": "资本主义民主制度与法制"}, {"key": "B", "text": "封建君主制"}, {"key": "C", "text": "计划经济体制"}, {"key": "D", "text": "平均分配制度"}], "answer": "A", "id": "q_155", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 11, "type": "single", "stem": "劳动力商品使用价值的特殊性在于（　）", "options": [{"key": "A", "text": "能创造出大于自身价值的价值"}, {"key": "B", "text": "能满足人的需要"}, {"key": "C", "text": "有使用价值"}, {"key": "D", "text": "有价值"}], "answer": "A", "id": "q_156", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 12, "type": "single", "stem": "资本总公式是（　）", "options": [{"key": "A", "text": "G—W—G′"}, {"key": "B", "text": "W—G—W"}, {"key": "C", "text": "G—W—G"}, {"key": "D", "text": "W—W"}], "answer": "A", "id": "q_157", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 13, "type": "single", "stem": "不变资本是（　）", "options": [{"key": "A", "text": "以生产资料形式存在、价值不增殖的资本"}, {"key": "B", "text": "以劳动力形式存在的资本"}, {"key": "C", "text": "能带来剩余价值的资本"}, {"key": "D", "text": "流通资本"}], "answer": "A", "id": "q_158", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 14, "type": "single", "stem": "可变资本是（　）", "options": [{"key": "A", "text": "以劳动力形式存在、能带来剩余价值的资本"}, {"key": "B", "text": "以生产资料形式存在的资本"}, {"key": "C", "text": "不增殖的资本"}, {"key": "D", "text": "固定资本"}], "answer": "A", "id": "q_159", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 15, "type": "single", "stem": "剩余价值率反映（　）", "options": [{"key": "A", "text": "资本家对工人的剥削程度"}, {"key": "B", "text": "资本有机构成"}, {"key": "C", "text": "资本周转速度"}, {"key": "D", "text": "利润率"}], "answer": "A", "id": "q_160", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 16, "type": "single", "stem": "资本有机构成的提高意味着（　）", "options": [{"key": "A", "text": "不变资本比重上升、可变资本比重下降"}, {"key": "B", "text": "可变资本比重上升"}, {"key": "C", "text": "二者比例不变"}, {"key": "D", "text": "剩余价值率下降"}], "answer": "A", "id": "q_161", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 17, "type": "single", "stem": "资本主义工资的本质是（　）", "options": [{"key": "A", "text": "劳动力的价值或价格"}, {"key": "B", "text": "劳动的价值"}, {"key": "C", "text": "工人创造的全部价值"}, {"key": "D", "text": "剩余价值"}], "answer": "A", "id": "q_162", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 18, "type": "single", "stem": "利润率与剩余价值率的关系是（　）", "options": [{"key": "A", "text": "利润率一般小于剩余价值率"}, {"key": "B", "text": "二者相等"}, {"key": "C", "text": "利润率大于剩余价值率"}, {"key": "D", "text": "二者无关"}], "answer": "A", "id": "q_163", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 19, "type": "single", "stem": "金融资本是（　）", "options": [{"key": "A", "text": "银行资本与工业资本融合或混合生长而形成的垄断资本"}, {"key": "B", "text": "单纯的银行资本"}, {"key": "C", "text": "单纯的工业资本"}, {"key": "D", "text": "商业资本"}], "answer": "A", "id": "q_164", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 20, "type": "single", "stem": "经济全球化的实质是（　）", "options": [{"key": "A", "text": "发达资本主义国家主导的全球化"}, {"key": "B", "text": "各国完全平等"}, {"key": "C", "text": "发展中国家的全球化"}, {"key": "D", "text": "无主导力量"}], "answer": "A", "id": "q_165", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 1, "type": "multi", "stem": "关于劳动二重性，说法正确的有（　）", "options": [{"key": "A", "text": "具体劳动创造使用价值"}, {"key": "B", "text": "抽象劳动形成价值"}, {"key": "C", "text": "劳动二重性决定商品二因素"}, {"key": "D", "text": "二者是两次不同的劳动"}], "answer": "ABC", "id": "q_166", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 2, "type": "multi", "stem": "资本总公式的矛盾及其解决条件包括（　）", "options": [{"key": "A", "text": "剩余价值不能在流通中产生"}, {"key": "B", "text": "剩余价值也不能离开流通产生"}, {"key": "C", "text": "劳动力成为商品是解决条件"}, {"key": "D", "text": "剩余价值来源于流通中的贱买贵卖"}], "answer": "ABC", "id": "q_167", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 3, "type": "multi", "stem": "关于资本积累的说法正确的有（　）", "options": [{"key": "A", "text": "资本积累是剩余价值的资本化"}, {"key": "B", "text": "资本积累会加剧两极分化"}, {"key": "C", "text": "资本积累导致相对过剩人口"}, {"key": "D", "text": "资本积累会消灭资本主义矛盾"}], "answer": "ABC", "id": "q_168", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 4, "type": "multi", "stem": "垄断资本主义的基本经济特征包括（　）", "options": [{"key": "A", "text": "垄断组织起决定作用"}, {"key": "B", "text": "金融资本和金融寡头的统治"}, {"key": "C", "text": "资本输出意义重大"}, {"key": "D", "text": "国际垄断同盟形成"}], "answer": "ABCD", "id": "q_169", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 5, "type": "multi", "stem": "资本主义意识形态的本质是（　）", "options": [{"key": "A", "text": "资产阶级的阶级意识的集中体现"}, {"key": "B", "text": "为资本主义经济基础服务"}, {"key": "C", "text": "资本主义社会条件下的观念上层建筑"}, {"key": "D", "text": "完全科学地反映社会现实"}], "answer": "ABC", "id": "q_170", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 6, "type": "multi", "stem": "经济全球化对发展中国家的影响有（　）", "options": [{"key": "A", "text": "带来发展机遇"}, {"key": "B", "text": "面临风险和挑战"}, {"key": "C", "text": "可能被边缘化"}, {"key": "D", "text": "只会带来灾难"}], "answer": "ABC", "id": "q_171", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 7, "type": "multi", "stem": "资本主义经济危机的表现有（　）", "options": [{"key": "A", "text": "大量商品卖不出去"}, {"key": "B", "text": "生产急剧下降"}, {"key": "C", "text": "企业纷纷破产"}, {"key": "D", "text": "工人待遇大幅提高"}], "answer": "ABC", "id": "q_172", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 8, "type": "multi", "stem": "价值规律的作用包括（　）", "options": [{"key": "A", "text": "自发调节资源配置"}, {"key": "B", "text": "自发刺激生产力发展"}, {"key": "C", "text": "自发调节社会收入分配"}, {"key": "D", "text": "保证收入分配绝对公平"}], "answer": "ABC", "id": "q_173", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 9, "type": "multi", "stem": "关于资本主义经济危机，说法正确的有（　）", "options": [{"key": "A", "text": "根源在于资本主义基本矛盾"}, {"key": "B", "text": "实质是生产相对过剩"}, {"key": "C", "text": "具有周期性"}, {"key": "D", "text": "是资本主义制度可以根除的"}], "answer": "ABC", "id": "q_174", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 10, "type": "multi", "stem": "垄断资本向世界范围扩展的基本形式有（　）", "options": [{"key": "A", "text": "商品输出"}, {"key": "B", "text": "资本输出"}, {"key": "C", "text": "跨国公司"}, {"key": "D", "text": "无偿援助"}], "answer": "AB", "id": "q_175", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 11, "type": "multi", "stem": "国家垄断资本主义的形式包括（　）", "options": [{"key": "A", "text": "国有垄断资本"}, {"key": "B", "text": "国家和私人共有的垄断资本"}, {"key": "C", "text": "国家与私人垄断资本在社会范围内的结合"}, {"key": "D", "text": "完全消灭私有制"}], "answer": "ABC", "id": "q_176", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 12, "type": "multi", "stem": "垄断资本主义时期，资本主义基本矛盾的表现有（　）", "options": [{"key": "A", "text": "垄断资本与中小资本的矛盾"}, {"key": "B", "text": "发达国家与发展中国家的矛盾"}, {"key": "C", "text": "生产社会化与私人占有的矛盾更加尖锐"}, {"key": "D", "text": "工人与资本家利益完全一致"}], "answer": "ABC", "id": "q_177", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 13, "type": "multi", "stem": "经济全球化的表现有（　）", "options": [{"key": "A", "text": "生产的全球化"}, {"key": "B", "text": "贸易的全球化"}, {"key": "C", "text": "金融的全球化"}, {"key": "D", "text": "各国经济完全独立"}], "answer": "ABC", "id": "q_178", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 14, "type": "multi", "stem": "剩余价值的生产方法有（　）", "options": [{"key": "A", "text": "绝对剩余价值生产"}, {"key": "B", "text": "相对剩余价值生产"}, {"key": "C", "text": "超额剩余价值生产"}, {"key": "D", "text": "流通中贱买贵卖"}], "answer": "ABC", "id": "q_179", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 15, "type": "multi", "stem": "资本循环的三个阶段是（　）", "options": [{"key": "A", "text": "购买阶段"}, {"key": "B", "text": "生产阶段"}, {"key": "C", "text": "销售阶段"}, {"key": "D", "text": "分配阶段"}], "answer": "ABC", "id": "q_180", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 16, "type": "multi", "stem": "影响资本周转速度的因素有（　）", "options": [{"key": "A", "text": "资本周转时间"}, {"key": "B", "text": "固定资本与流动资本的比例"}, {"key": "C", "text": "生产时间与流通时间"}, {"key": "D", "text": "资本家的偏好"}], "answer": "ABC", "id": "q_181", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 17, "type": "multi", "stem": "社会总产品实现的条件包括（　）", "options": [{"key": "A", "text": "两大部类之间的比例关系"}, {"key": "B", "text": "价值补偿与实物补偿"}, {"key": "C", "text": "仅需价值补偿"}, {"key": "D", "text": "仅需实物补偿"}], "answer": "AB", "id": "q_182", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 18, "type": "multi", "stem": "资本主义民主制度包括（　）", "options": [{"key": "A", "text": "资本主义选举制度"}, {"key": "B", "text": "资本主义法律制度"}, {"key": "C", "text": "资本主义政党制度"}, {"key": "D", "text": "社会主义公有制"}], "answer": "ABC", "id": "q_183", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 19, "type": "multi", "stem": "垄断产生的原因包括（　）", "options": [{"key": "A", "text": "生产集中发展到一定程度必然产生垄断"}, {"key": "B", "text": "少数大企业容易达成协议"}, {"key": "C", "text": "企业规模巨大造成竞争困难"}, {"key": "D", "text": "国家强制规定"}], "answer": "ABC", "id": "q_184", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 20, "type": "multi", "stem": "国家垄断资本主义产生的原因包括（　）", "options": [{"key": "A", "text": "社会生产力发展的要求"}, {"key": "B", "text": "经济危机和战争的需要"}, {"key": "C", "text": "缓和阶级矛盾的需要"}, {"key": "D", "text": "垄断资本追求高额利润的需要"}], "answer": "ABCD", "id": "q_185", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 21, "type": "multi", "stem": "经济全球化的动因包括（　）", "options": [{"key": "A", "text": "科技进步和生产力发展"}, {"key": "B", "text": "垄断资本追求利润最大化"}, {"key": "C", "text": "各国经济体制市场化"}, {"key": "D", "text": "各国完全脱离国际经济"}], "answer": "ABC", "id": "q_186", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 22, "type": "multi", "stem": "当代资本主义新变化的表现有（　）", "options": [{"key": "A", "text": "生产资料所有制的变化"}, {"key": "B", "text": "劳资关系的变化"}, {"key": "C", "text": "社会分配关系的变化"}, {"key": "D", "text": "资本主义基本矛盾的消失"}], "answer": "ABC", "id": "q_187", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 23, "type": "multi", "stem": "当代资本主义新变化的实质是（　）", "options": [{"key": "A", "text": "人类社会发展一般规律作用的结果"}, {"key": "B", "text": "资本主义制度框架内的调整"}, {"key": "C", "text": "根本性质的变化"}, {"key": "D", "text": "社会主义因素的全面确立"}], "answer": "AB", "id": "q_188", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 24, "type": "multi", "stem": "资本主义为社会主义所代替的历史必然性在于（　）", "options": [{"key": "A", "text": "资本主义基本矛盾运动的结果"}, {"key": "B", "text": "社会主义因素的孕育成长"}, {"key": "C", "text": "资产阶级的主动让位"}, {"key": "D", "text": "主观愿望"}], "answer": "AB", "id": "q_189", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 25, "type": "multi", "stem": "资本输出的形式包括（　）", "options": [{"key": "A", "text": "借贷资本输出"}, {"key": "B", "text": "生产资本输出"}, {"key": "C", "text": "商品输出"}, {"key": "D", "text": "无偿援助"}], "answer": "AB", "id": "q_190", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 26, "type": "multi", "stem": "垄断价格的形式包括（　）", "options": [{"key": "A", "text": "垄断高价"}, {"key": "B", "text": "垄断低价"}, {"key": "C", "text": "完全竞争价格"}, {"key": "D", "text": "自由市场价格"}], "answer": "AB", "id": "q_191", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}, {"num": 27, "type": "multi", "stem": "布雷顿森林体系解体后，西方国家普遍走上了（ ）的道路", "options": [{"key": "A", "text": "金融自由化"}, {"key": "B", "text": "国家垄断资本主义"}, {"key": "C", "text": "实体经济"}, {"key": "D", "text": "金融创新"}], "answer": "AD", "id": "q_192", "chapter": "第四、五章　资本主义的本质及规律与发展趋势", "chapter_id": "ch_4"}]}, {"id": "ch_5", "title": "第六、七章　社会主义的发展与共产主义崇高理想", "questions": [{"num": 1, "type": "single", "stem": "社会主义从空想变为科学的标志是（　）", "options": [{"key": "A", "text": "《共产党宣言》的发表"}, {"key": "B", "text": "《资本论》的出版"}, {"key": "C", "text": "巴黎公社的建立"}, {"key": "D", "text": "十月革命的胜利"}], "answer": "A", "id": "q_193", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 2, "type": "single", "stem": "共产主义社会的分配方式是（　）", "options": [{"key": "A", "text": "按劳分配"}, {"key": "B", "text": "按需分配"}, {"key": "C", "text": "平均分配"}, {"key": "D", "text": "按资分配"}], "answer": "B", "id": "q_194", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 3, "type": "single", "stem": "社会主义的根本任务是（　）", "options": [{"key": "A", "text": "解放和发展生产力"}, {"key": "B", "text": "消灭商品生产"}, {"key": "C", "text": "实行按需分配"}, {"key": "D", "text": "消除一切差别"}], "answer": "A", "id": "q_195", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 4, "type": "single", "stem": "实现共产主义的历史必然性在于（　）", "options": [{"key": "A", "text": "它符合人类社会发展规律"}, {"key": "B", "text": "它是美好愿望"}, {"key": "C", "text": "它是偶然机遇"}, {"key": "D", "text": "它是外力推动"}], "answer": "A", "id": "q_196", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 5, "type": "single", "stem": "社会主义民主的本质是（　）", "options": [{"key": "A", "text": "人民当家作主"}, {"key": "B", "text": "少数人统治"}, {"key": "C", "text": "资本主导"}, {"key": "D", "text": "精英政治"}], "answer": "A", "id": "q_197", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 6, "type": "single", "stem": "共产主义社会的显著特征是（　）", "options": [{"key": "A", "text": "人的自由而全面发展"}, {"key": "B", "text": "商品极度丰富但分配不均"}, {"key": "C", "text": "阶级差别扩大"}, {"key": "D", "text": "国家权力强化"}], "answer": "A", "id": "q_198", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 7, "type": "single", "stem": "社会主义社会的基本特征是（　）", "options": [{"key": "A", "text": "解放和发展生产力，实现共同富裕"}, {"key": "B", "text": "存在剥削"}, {"key": "C", "text": "两极分化"}, {"key": "D", "text": "资本统治"}], "answer": "A", "id": "q_199", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 8, "type": "single", "stem": "社会主义从一国到多国的发展说明（　）", "options": [{"key": "A", "text": "社会主义具有强大生命力"}, {"key": "B", "text": "社会主义已经失败"}, {"key": "C", "text": "社会主义只是一种设想"}, {"key": "D", "text": "社会主义没有前途"}], "answer": "A", "id": "q_200", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 9, "type": "single", "stem": "共产主义社会的基本特征之一是（　）", "options": [{"key": "A", "text": "社会关系高度和谐"}, {"key": "B", "text": "阶级对立加剧"}, {"key": "C", "text": "国家权力强化"}, {"key": "D", "text": "商品货币关系扩大"}], "answer": "A", "id": "q_201", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 10, "type": "single", "stem": "社会主义制度建立的标志性事件是（　）", "options": [{"key": "A", "text": "十月革命的胜利"}, {"key": "B", "text": "巴黎公社的建立"}, {"key": "C", "text": "第一国际的成立"}, {"key": "D", "text": "空想社会主义的提出"}], "answer": "A", "id": "q_202", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 11, "type": "single", "stem": "共产主义远大理想与中国特色社会主义共同理想的关系是（　）", "options": [{"key": "A", "text": "相互联系、相互贯通"}, {"key": "B", "text": "互相排斥"}, {"key": "C", "text": "完全无关"}, {"key": "D", "text": "相互对立"}], "answer": "A", "id": "q_203", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 12, "type": "single", "stem": "实现共产主义的根本条件是（　）", "options": [{"key": "A", "text": "社会生产力的高度发展"}, {"key": "B", "text": "主观愿望"}, {"key": "C", "text": "外力推动"}, {"key": "D", "text": "偶然机遇"}], "answer": "A", "id": "q_204", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 13, "type": "single", "stem": "共产主义社会的劳动将成为（　）", "options": [{"key": "A", "text": "生活的第一需要"}, {"key": "B", "text": "谋生的手段"}, {"key": "C", "text": "被强迫的活动"}, {"key": "D", "text": "异化的劳动"}], "answer": "A", "id": "q_205", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 1, "type": "multi", "stem": "社会主义社会的基本特征包括（　）", "options": [{"key": "A", "text": "解放和发展生产力"}, {"key": "B", "text": "消灭剥削、消除两极分化"}, {"key": "C", "text": "最终实现共同富裕"}, {"key": "D", "text": "按需分配"}], "answer": "ABC", "id": "q_206", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 2, "type": "multi", "stem": "共产主义社会的基本特征是（　）", "options": [{"key": "A", "text": "物质财富极大丰富"}, {"key": "B", "text": "消费资料按需分配"}, {"key": "C", "text": "社会关系高度和谐"}, {"key": "D", "text": "人的自由而全面发展"}], "answer": "ABCD", "id": "q_207", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 3, "type": "multi", "stem": "实现共产主义是一个长期的历史过程，因为（　）", "options": [{"key": "A", "text": "社会生产力的高度发展需要长期积累"}, {"key": "B", "text": "社会关系的根本改造需要长期过程"}, {"key": "C", "text": "人的精神境界的提高需要长期过程"}, {"key": "D", "text": "共产主义是主观愿望"}], "answer": "ABC", "id": "q_208", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 4, "type": "multi", "stem": "社会主义在实践探索中曲折前进，说明（　）", "options": [{"key": "A", "text": "社会主义发展不是一帆风顺的"}, {"key": "B", "text": "社会主义制度具有强大生命力"}, {"key": "C", "text": "必须坚持和发展社会主义"}, {"key": "D", "text": "社会主义必然失败"}], "answer": "ABC", "id": "q_209", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 5, "type": "multi", "stem": "共产主义远大理想与中国特色社会主义共同理想的关系是（　）", "options": [{"key": "A", "text": "二者相互联系、相互贯通"}, {"key": "B", "text": "共同理想是远大理想的现实基础"}, {"key": "C", "text": "远大理想是共同理想的最终指向"}, {"key": "D", "text": "二者完全无关"}], "answer": "ABC", "id": "q_210", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 6, "type": "multi", "stem": "社会主义从空想到科学的发展，条件有（　）", "options": [{"key": "A", "text": "资本主义的发展提供了物质条件"}, {"key": "B", "text": "无产阶级作为独立政治力量登上历史舞台"}, {"key": "C", "text": "马克思、恩格斯的理论创造"}, {"key": "D", "text": "资产阶级的支持"}], "answer": "ABC", "id": "q_211", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 7, "type": "multi", "stem": "社会主义建设的长期性、艰巨性体现在（　）", "options": [{"key": "A", "text": "生产力发展水平制约"}, {"key": "B", "text": "旧思想旧习惯的影响"}, {"key": "C", "text": "国际环境的复杂"}, {"key": "D", "text": "社会主义制度的优越性"}], "answer": "ABC", "id": "q_212", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 8, "type": "multi", "stem": "坚定共产主义理想信念的重要意义在于（　）", "options": [{"key": "A", "text": "提供精神支柱"}, {"key": "B", "text": "指引前进方向"}, {"key": "C", "text": "凝聚奋斗力量"}, {"key": "D", "text": "否认现实努力"}], "answer": "ABC", "id": "q_213", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}, {"num": 9, "type": "multi", "stem": "社会主义代替资本主义的必然性与长期性表明（　）", "options": [{"key": "A", "text": "社会主义必然胜利"}, {"key": "B", "text": "过程长期而曲折"}, {"key": "C", "text": "资本主义会自行消亡"}, {"key": "D", "text": "无需主观努力"}], "answer": "AB", "id": "q_214", "chapter": "第六、七章　社会主义的发展与共产主义崇高理想", "chapter_id": "ch_5"}]}];
+
+    const ALL_QUESTIONS = [];
+    const Q_MAP = {};
+    CHAPTERS.forEach(ch => {
+      ch.questions.forEach(q => {
+        ALL_QUESTIONS.push(q);
+        Q_MAP[q.id] = q;
+      });
+    });
+
+    const STORAGE_KEY = "marxism_quiz_records_v1";
+    let records = loadRecords();
+
+    let currentList = [...ALL_QUESTIONS];
+    let currentIdx = 0;
+    let currentScopeKey = "all";
+    let currentScopeTitle = "全部题目 (214题)";
+    let mode = "practice"; // "practice" | "memorize"
+
+    // Session state
+    let userSelections = {}; // q_id -> Set of option letters
+    let sessionSubmitted = {}; // q_id -> boolean (correct or not)
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            wrong: new Set(parsed.wrong || []),
+            star: new Set(parsed.star || []),
+            done: new Set(parsed.done || []),
+            correct: new Set(parsed.correct || [])
+          };
+        }
+      } catch (e) {}
+      return { wrong: new Set(), star: new Set(), done: new Set(), correct: new Set() };
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          wrong: Array.from(records.wrong),
+          star: Array.from(records.star),
+          done: Array.from(records.done),
+          correct: Array.from(records.correct)
+        }));
+      } catch (e) {}
+    }
+
+    function updateStatsUI() {
+      const total = ALL_QUESTIONS.length;
+      const done = records.done.size;
+      const correct = records.correct.size;
+      const acc = done > 0 ? ((correct / done) * 100).toFixed(1) : "0.0";
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statAcc").textContent = acc + "%";
+      document.getElementById("statWrong").textContent = records.wrong.size;
+      renderScopeMenu();
+    }
+
+    function renderScopeMenu() {
+      const singleCount = ALL_QUESTIONS.filter(q => q.type === "single").length;
+      const multiCount = ALL_QUESTIONS.filter(q => q.type === "multi").length;
+
+      const items = [
+        { key: "all", label: "📖 全部题目", count: ALL_QUESTIONS.length },
+        ...CHAPTERS.map(ch => ({
+          key: ch.id,
+          label: "　• " + ch.title.split("　")[0],
+          count: ch.questions.length
+        })),
+        { key: "random30", label: "🔀 随机抽题模拟", count: 30 },
+        { key: "single", label: "1️⃣ 单项选择题专项", count: singleCount },
+        { key: "multi", label: "🔢 多项选择题专项", count: multiCount },
+        { key: "wrong", label: "❌ 我的错题本", count: records.wrong.size, color: "#dc2626" },
+        { key: "star", label: "⭐ 我的收藏夹", count: records.star.size, color: "#d97706" }
+      ];
+
+      const container = document.getElementById("scopeMenu");
+      container.innerHTML = "";
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "menu-btn" + (currentScopeKey === item.key ? " active" : "");
+        if (item.color && currentScopeKey !== item.key) {
+          btn.style.color = item.color;
+          btn.style.fontWeight = "600";
+        }
+        btn.innerHTML = `<span>${item.label}</span><span class="count">${item.count}</span>`;
+        btn.onclick = () => selectScope(item.key);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectScope(key) {
+      let list = [];
+      let title = "";
+      if (key === "all") {
+        list = [...ALL_QUESTIONS];
+        title = "全部题目顺序练习";
+      } else if (key.startsWith("ch_")) {
+        const ch = CHAPTERS.find(c => c.id === key);
+        list = ch ? [...ch.questions] : [];
+        title = ch ? ch.title : "";
+      } else if (key === "random30") {
+        const shuffled = [...ALL_QUESTIONS].sort(() => Math.random() - 0.5);
+        list = shuffled.slice(0, Math.min(30, shuffled.length));
+        title = "随机抽题模拟（30题）";
+      } else if (key === "single") {
+        list = ALL_QUESTIONS.filter(q => q.type === "single");
+        title = "单项选择题专项练习";
+      } else if (key === "multi") {
+        list = ALL_QUESTIONS.filter(q => q.type === "multi");
+        title = "多项选择题专项练习";
+      } else if (key === "wrong") {
+        list = Array.from(records.wrong).map(id => Q_MAP[id]).filter(Boolean);
+        if (list.length === 0) {
+          alert("太棒了！目前错题本为空。");
+          return;
+        }
+        title = "错题本专项消灭";
+      } else if (key === "star") {
+        list = Array.from(records.star).map(id => Q_MAP[id]).filter(Boolean);
+        if (list.length === 0) {
+          alert("目前还没有收藏题目，做题时可点击右上角“收藏本题”。");
+          return;
+        }
+        title = "我的收藏夹";
+      }
+
+      currentScopeKey = key;
+      currentScopeTitle = title;
+      currentList = list;
+      currentIdx = 0;
+      userSelections = {};
+      sessionSubmitted = {};
+      renderScopeMenu();
+      renderQuestion();
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById("modePractice").classList.toggle("selected", mode === "practice");
+      document.getElementById("modeMemorize").classList.toggle("selected", mode === "memorize");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentList[currentIdx];
+      if (!q) return;
+
+      document.getElementById("sessionTitle").textContent = currentScopeTitle;
+      document.getElementById("progressTag").textContent = `第 ${currentIdx + 1} / ${currentList.length} 题`;
+
+      // Star button
+      const starBtn = document.getElementById("starBtn");
+      if (records.star.has(q.id)) {
+        starBtn.textContent = "★ 已收藏";
+        starBtn.classList.add("starred");
+      } else {
+        starBtn.textContent = "☆ 收藏本题";
+        starBtn.classList.remove("starred");
+      }
+
+      // Badge & Chapter
+      const typeBadge = document.getElementById("typeBadge");
+      if (q.type === "single") {
+        typeBadge.textContent = "单项选择题";
+        typeBadge.className = "type-badge type-single";
+      } else {
+        typeBadge.textContent = "多项选择题（多选/少选/错选均不得分）";
+        typeBadge.className = "type-badge type-multi";
+      }
+      document.getElementById("chapterTag").textContent = q.chapter;
+
+      // Stem
+      document.getElementById("stemText").textContent = `${q.num}、${q.stem}`;
+
+      // Options
+      const isSubmitted = Object.prototype.hasOwnProperty.call(sessionSubmitted, q.id);
+      const isRevealed = (mode === "memorize") || isSubmitted;
+      const selectedSet = userSelections[q.id] || new Set();
+      const correctSet = new Set(q.answer.split(""));
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+        if (isRevealed) div.classList.add("locked");
+
+        if (isRevealed) {
+          if (correctSet.has(opt.key)) {
+            div.classList.add("correct");
+          } else if (selectedSet.has(opt.key)) {
+            div.classList.add("wrong");
+          }
+        } else if (selectedSet.has(opt.key)) {
+          div.classList.add("selected");
+        }
+
+        div.innerHTML = `
+          <div class="option-key">${opt.key}</div>
+          <div class="option-text">${opt.text}</div>
+        `;
+
+        if (!isRevealed) {
+          div.onclick = () => handleOptionClick(q, opt.key);
+        }
+        optionsList.appendChild(div);
+      });
+
+      // Feedback box
+      const fbBox = document.getElementById("feedbackBox");
+      const fbText = document.getElementById("feedbackText");
+      const submitBtn = document.getElementById("submitBtn");
+      const removeWrongBtn = document.getElementById("removeWrongBtn");
+
+      if (mode === "memorize") {
+        fbBox.className = "feedback-box feedback-memo";
+        fbText.textContent = `💡 背题模式 · 标准答案：【 ${q.answer} 】`;
+        submitBtn.disabled = true;
+      } else if (isSubmitted) {
+        const userAnsStr = Array.from(selectedSet).sort().join("") || "未作答";
+        if (sessionSubmitted[q.id]) {
+          fbBox.className = "feedback-box feedback-correct";
+          fbText.textContent = `✅ 回答正确！你的选择：${userAnsStr} ｜ 标准答案：${q.answer}`;
+        } else {
+          fbBox.className = "feedback-box feedback-wrong";
+          fbText.textContent = `❌ 回答错误！你的选择：${userAnsStr} ｜ 标准答案：【 ${q.answer} 】（已自动加入错题本）`;
+        }
+        submitBtn.disabled = true;
+      } else {
+        fbBox.className = "feedback-box feedback-neutral";
+        fbText.textContent = q.type === "single"
+          ? "提示：单项选择题选择一个选项后点击“提交答案”（或按数字键 1-4，Enter 提交）"
+          : "提示：多项选择题请勾选所有正确选项后点击“提交答案”";
+        submitBtn.disabled = false;
+      }
+
+      removeWrongBtn.style.display = records.wrong.has(q.id) ? "inline-flex" : "none";
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").disabled = currentIdx === currentList.length - 1;
+
+      renderGrid();
+    }
+
+    function handleOptionClick(q, key) {
+      if (!userSelections[q.id]) {
+        userSelections[q.id] = new Set();
+      }
+      if (q.type === "single") {
+        userSelections[q.id] = new Set([key]);
+      } else {
+        if (userSelections[q.id].has(key)) {
+          userSelections[q.id].delete(key);
+        } else {
+          userSelections[q.id].add(key);
+        }
+      }
+      renderQuestion();
+    }
+
+    function submitAnswer() {
+      const q = currentList[currentIdx];
+      if (!q || mode === "memorize" || Object.prototype.hasOwnProperty.call(sessionSubmitted, q.id)) return;
+
+      const selectedSet = userSelections[q.id] || new Set();
+      if (selectedSet.size === 0) {
+        alert("请先选择至少一个选项再提交！");
+        return;
+      }
+
+      const userAnsStr = Array.from(selectedSet).sort().join("");
+      const correctAnsStr = q.answer.split("").sort().join("");
+      const isRight = userAnsStr === correctAnsStr;
+
+      sessionSubmitted[q.id] = isRight;
+      records.done.add(q.id);
+      if (isRight) {
+        records.correct.add(q.id);
+      } else {
+        records.wrong.add(q.id);
+      }
+      saveRecords();
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < currentList.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      }
+    }
+
+    function toggleStar() {
+      const q = currentList[currentIdx];
+      if (!q) return;
+      if (records.star.has(q.id)) {
+        records.star.delete(q.id);
+      } else {
+        records.star.add(q.id);
+      }
+      saveRecords();
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    function removeFromWrong() {
+      const q = currentList[currentIdx];
+      if (!q) return;
+      records.wrong.delete(q.id);
+      saveRecords();
+      updateStatsUI();
+      renderQuestion();
+    }
+
+    function resetRecords() {
+      if (confirm("确定要清空本地保存的所有做题进度、错题本和收藏夹吗？")) {
+        records = { wrong: new Set(), star: new Set(), done: new Set(), correct: new Set() };
+        userSelections = {};
+        sessionSubmitted = {};
+        saveRecords();
+        updateStatsUI();
+        renderQuestion();
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("questionGrid");
+      grid.innerHTML = "";
+      currentList.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "grid-cell";
+        if (idx === currentIdx) btn.classList.add("current");
+        if (Object.prototype.hasOwnProperty.call(sessionSubmitted, q.id)) {
+          btn.classList.add(sessionSubmitted[q.id] ? "cell-correct" : "cell-wrong");
+        }
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIdx = idx;
+          renderQuestion();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        prevQuestion();
+      } else if (e.key === "ArrowRight") {
+        nextQuestion();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitAnswer();
+      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const q = currentList[currentIdx];
+        if (!q || mode === "memorize" || Object.prototype.hasOwnProperty.call(sessionSubmitted, q.id)) return;
+        const optIdx = parseInt(e.key, 10) - 1;
+        if (optIdx >= 0 && optIdx < q.options.length) {
+          handleOptionClick(q, q.options[optIdx].key);
+        }
+      }
+    });
+
+    // Init
+    updateStatsUI();
+    renderQuestion();
+  </script>
+</body>
+</html>
